@@ -1,0 +1,41 @@
+{
+  "capped": 0,
+  "concurrency": 10,
+  "dialect": "messages",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {
+    "avg_ms": 0.06,
+    "max_ms": 32.61,
+    "min_ms": 0,
+    "p50_ms": 0,
+    "p90_ms": 0.04,
+    "p95_ms": 0.06,
+    "p99_ms": 1.34
+  },
+  "measure": "latency",
+  "mode": "stream",
+  "ok": 20000,
+  "requests": 20000,
+  "rps": 483.4767004077344,
+  "total_latency": {
+    "avg_ms": 20.64,
+    "max_ms": 74.74,
+    "min_ms": 2.8,
+    "p50_ms": 19.59,
+    "p90_ms": 31.46,
+    "p95_ms": 36.11,
+    "p99_ms": 46.11
+  },
+  "ttft": {
+    "avg_ms": 18.61,
+    "max_ms": 71.51,
+    "min_ms": 1.8,
+    "p50_ms": 17.65,
+    "p90_ms": 28.84,
+    "p95_ms": 33.15,
+    "p99_ms": 42.28
+  },
+  "url": "http://bifrost:8089/anthropic/v1/messages",
+  "wall_ms": 41367
+}

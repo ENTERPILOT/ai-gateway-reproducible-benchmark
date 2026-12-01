@@ -1,0 +1,1 @@
+{"gateway":"litellm","image":"litellm/litellm:main-stable","version":"1.111.1","size_bytes":2286457443,"size_mb":2180.5,"compressed_bytes":694817369,"compressed_mb":662.6,"gateway_compressed_mb":662.6,"sidecar_images":[],"digest":"litellm/litellm@sha256:83ead050a8e93842f3468a6cad3c43a0abb267915cdc84a0db8354cfd42dfd7c"}

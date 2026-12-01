@@ -1,0 +1,33 @@
+{
+  "capped": 2,
+  "concurrency": 2,
+  "dialect": "chat",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {},
+  "measure": "throughput",
+  "mode": "nonstream",
+  "ok": 840,
+  "requests": 842,
+  "rps": 104.99067161819822,
+  "total_latency": {
+    "avg_ms": 19.02,
+    "max_ms": 25.2,
+    "min_ms": 15.12,
+    "p50_ms": 18.77,
+    "p90_ms": 19.99,
+    "p95_ms": 20.46,
+    "p99_ms": 22.5
+  },
+  "ttft": {
+    "avg_ms": 19.02,
+    "max_ms": 25.2,
+    "min_ms": 15.12,
+    "p50_ms": 18.77,
+    "p90_ms": 19.99,
+    "p95_ms": 20.46,
+    "p99_ms": 22.5
+  },
+  "url": "http://litellm:4000/v1/chat/completions",
+  "wall_ms": 8000
+}

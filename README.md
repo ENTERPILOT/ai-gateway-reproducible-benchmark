@@ -15,19 +15,21 @@ streaming), not model or network latency.
 > (`docs/2026-06-25_aws_gateway_benchmark`) on 20 August 2026. The runs from June and
 > July 2026 were made with that original harness and are part of the history.
 
-Latest run — `20261111-140559` · 2026-11-11 · AWS **c7i.large** (2 vCPU) · N=20,000 per variant · c=10 · 3 trial(s) · LiteLLM workers=2
+Latest run — `20261201-104656` · 2026-12-01 · AWS **c7i.large** (2 vCPU) · N=20,000 per variant · c=10 · 3 trial(s) · LiteLLM workers=2
 
 | Gateway | Version | Image | p50 (ms) | p99 (ms) | Peak req/s | Peak RAM (MB) | Cold start (s) | Image (MB) | Variants |
 |---|---|---|--:|--:|--:|--:|--:|--:|:-:|
-| GoModel | 0.2.3 | `enterpilot/gomodel:latest` | 1.98 | 5.81 | 5,171 | 76.3 | 0.94 | 22.7 | 6/6 |
-| Bifrost | 2.5.1 | `maximhq/bifrost:latest` | 4.08 | 19.42 | 2,136 | 374.0 | 13.50 | 99.0 | 6/6 |
-| Portkey | 1.15.2 | `portkeyai/gateway:latest` | 8.86 | 27.22 | 1,030 | 131.7 | 1.84 | 57.9 | 4/6 |
-| LiteLLM | 1.109.0 | `litellm/litellm:main-stable` | 51.95 | 68.47 | 192 | 1,785 | 29.60 | 395.6 | 6/6 |
-| TensorZero | 2026.6.0 | `tensorzero/gateway:latest` | 49.99 | 60.07 | 4,878 | 108.7 | 1.11 | 88.0 | 2/6 |
-| OmniRoute | 3.8.53 | `diegosouzapw/omniroute:latest` | 107.55 | 236.85 | 92 | 793.0 | 7.99 | 496.3 | 6/6 |
-| LLMGateway | main | `ghcr.io/theopenco/llmgateway-gateway:latest` | 13.31 | 50.94 | 1,247 | 844.3 | 12.71 | 740.8 | 6/6 |
+| GoModel | 0.2.7 | `enterpilot/gomodel:latest` | 2.32 | 6.87 | 4,350 | 82.5 | 1.06 | 19.3 | 6/6 |
+| Bifrost | 2.7.0 | `maximhq/bifrost:latest` | 4.73 | 20.68 | 1,844 | 386.7 | 16.25 | 121.6 | 6/6 |
+| Portkey † | 1.15.2 | `portkeyai/gateway:latest` | 8.86 | 27.22 | 1,030 | 131.7 | 1.84 | 57.9 | 4/6 |
+| LiteLLM | 1.111.1 | `litellm/litellm:main-stable` | 79.16 | 110.38 | 134 | 2,322 | 49.45 | 662.6 | 6/6 |
+| TensorZero † | 2026.6.0 | `tensorzero/gateway:latest` | 49.99 | 60.07 | 4,878 | 108.7 | 1.11 | 88.0 | 2/6 |
+| OmniRoute | 3.8.54 | `diegosouzapw/omniroute:latest` | 128.36 | 271.94 | 77 | 893.5 | 10.50 | 504.4 | 6/6 |
+| LLMGateway | main | `ghcr.io/theopenco/llmgateway-gateway:latest` | 15.61 | 61.23 | 1,135 | 858.0 | 19.36 | 745.8 | 6/6 |
 
-All 10 runs: [results/HISTORY.md](results/HISTORY.md) · machine-readable: [results/history.json](results/history.json)
+† not re-measured in this run — values carried over from an earlier run on the same hardware and load: Portkey (from `20261111-140559`), TensorZero (from `20261111-140559`).
+
+All 11 runs: [results/HISTORY.md](results/HISTORY.md) · machine-readable: [results/history.json](results/history.json)
 <!-- history:end -->
 
 ## Run it
@@ -53,12 +55,12 @@ in `results/<timestamp>/*_image.json` (tag, resolved version, digest) and shown 
 tables above:
 
 ```bash
-GOMODEL_IMAGE=enterpilot/gomodel:0.2.3 \
-LITELLM_IMAGE=litellm/litellm:v1.109.0 \
+GOMODEL_IMAGE=enterpilot/gomodel:0.2.7 \
+LITELLM_IMAGE=litellm/litellm:v1.111.1 \
 PORTKEY_IMAGE=portkeyai/gateway:1.15.2 \
-BIFROST_IMAGE=maximhq/bifrost:v2.5.1 \
+BIFROST_IMAGE=maximhq/bifrost:v2.7.0 \
 TENSORZERO_IMAGE=tensorzero/gateway:2026.6.0 \
-OMNIROUTE_IMAGE=diegosouzapw/omniroute:3.8.53 \
+OMNIROUTE_IMAGE=diegosouzapw/omniroute:3.8.54 \
 LLMGATEWAY_IMAGE=ghcr.io/theopenco/llmgateway-gateway:v1.24.0 \
 ./run.sh
 ```

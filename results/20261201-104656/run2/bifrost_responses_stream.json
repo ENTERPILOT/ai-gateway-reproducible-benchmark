@@ -1,0 +1,41 @@
+{
+  "capped": 0,
+  "concurrency": 10,
+  "dialect": "responses",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {
+    "avg_ms": 0.05,
+    "max_ms": 29.03,
+    "min_ms": 0,
+    "p50_ms": 0,
+    "p90_ms": 0.06,
+    "p95_ms": 0.07,
+    "p99_ms": 0.69
+  },
+  "measure": "latency",
+  "mode": "stream",
+  "ok": 20000,
+  "requests": 20000,
+  "rps": 424.151605336409,
+  "total_latency": {
+    "avg_ms": 23.5,
+    "max_ms": 81.39,
+    "min_ms": 2.82,
+    "p50_ms": 22.16,
+    "p90_ms": 35.79,
+    "p95_ms": 41.13,
+    "p99_ms": 51.74
+  },
+  "ttft": {
+    "avg_ms": 21.87,
+    "max_ms": 80.28,
+    "min_ms": 2.21,
+    "p50_ms": 20.65,
+    "p90_ms": 33.78,
+    "p95_ms": 39.12,
+    "p99_ms": 49.44
+  },
+  "url": "http://bifrost:8089/v1/responses",
+  "wall_ms": 47152
+}

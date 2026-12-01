@@ -1,0 +1,41 @@
+{
+  "capped": 10,
+  "concurrency": 10,
+  "dialect": "responses",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {
+    "avg_ms": 0.17,
+    "max_ms": 50.38,
+    "min_ms": 0,
+    "p50_ms": 0,
+    "p90_ms": 0,
+    "p95_ms": 0,
+    "p99_ms": 0.16
+  },
+  "measure": "latency",
+  "mode": "stream",
+  "ok": 3890,
+  "requests": 3900,
+  "rps": 64.83254342659073,
+  "total_latency": {
+    "avg_ms": 153.96,
+    "max_ms": 302.35,
+    "min_ms": 25.81,
+    "p50_ms": 154.88,
+    "p90_ms": 210.45,
+    "p95_ms": 225.35,
+    "p99_ms": 253.69
+  },
+  "ttft": {
+    "avg_ms": 148.07,
+    "max_ms": 274.06,
+    "min_ms": 25.75,
+    "p50_ms": 150.24,
+    "p90_ms": 196.43,
+    "p95_ms": 208.84,
+    "p99_ms": 232.83
+  },
+  "url": "http://litellm:4000/v1/responses",
+  "wall_ms": 60000
+}

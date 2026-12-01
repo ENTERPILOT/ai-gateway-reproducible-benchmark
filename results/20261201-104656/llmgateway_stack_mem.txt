@@ -1,0 +1,4 @@
+bench-llmgateway-1;772.7MiB / 3.726GiB
+bench-llmgateway-postgres-1;68.54MiB / 3.726GiB
+bench-llmgateway-redis-1;14.09MiB / 3.726GiB
+bench-llmgateway-init-1;0B / 0B
