@@ -1,0 +1,33 @@
+{
+  "capped": 7,
+  "concurrency": 8,
+  "dialect": "chat",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {},
+  "measure": "throughput",
+  "mode": "nonstream",
+  "ok": 220544,
+  "requests": 220551,
+  "rps": 27566.993777160136,
+  "total_latency": {
+    "avg_ms": 0.28,
+    "max_ms": 14.54,
+    "min_ms": 0.04,
+    "p50_ms": 0.23,
+    "p90_ms": 0.47,
+    "p95_ms": 0.65,
+    "p99_ms": 1.31
+  },
+  "ttft": {
+    "avg_ms": 0.28,
+    "max_ms": 14.54,
+    "min_ms": 0.04,
+    "p50_ms": 0.23,
+    "p90_ms": 0.47,
+    "p95_ms": 0.65,
+    "p99_ms": 1.31
+  },
+  "url": "http://mock:9999/v1/chat/completions",
+  "wall_ms": 8000
+}

@@ -1,0 +1,33 @@
+{
+  "capped": 0,
+  "concurrency": 10,
+  "dialect": "messages",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {},
+  "measure": "latency",
+  "mode": "nonstream",
+  "ok": 20000,
+  "requests": 20000,
+  "rps": 23685.695360742182,
+  "total_latency": {
+    "avg_ms": 0.41,
+    "max_ms": 11.35,
+    "min_ms": 0.06,
+    "p50_ms": 0.28,
+    "p90_ms": 0.68,
+    "p95_ms": 1.05,
+    "p99_ms": 3.07
+  },
+  "ttft": {
+    "avg_ms": 0.41,
+    "max_ms": 11.35,
+    "min_ms": 0.06,
+    "p50_ms": 0.28,
+    "p90_ms": 0.68,
+    "p95_ms": 1.05,
+    "p99_ms": 3.07
+  },
+  "url": "http://mock:9999/v1/messages",
+  "wall_ms": 844
+}

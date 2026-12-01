@@ -4,6 +4,24 @@ Newest first. Latency is chat/completions non-streaming, median across trials. P
 
 ![History chart](charts/history.svg)
 
+## 2026-12-01 — 20261201-104656
+
+`20261201-104656` · 2026-12-01 · AWS **c7i.large** (2 vCPU) · N=20,000 per variant · c=10 · 3 trial(s) · LiteLLM workers=2
+
+| Gateway | Version | Image | p50 (ms) | p99 (ms) | Peak req/s | Peak RAM (MB) | Cold start (s) | Image (MB) | Variants |
+|---|---|---|--:|--:|--:|--:|--:|--:|:-:|
+| GoModel | 0.2.7 | `enterpilot/gomodel:latest` | 2.32 | 6.87 | 4,350 | 82.5 | 1.06 | 19.3 | 6/6 |
+| Bifrost | 2.7.0 | `maximhq/bifrost:latest` | 4.73 | 20.68 | 1,844 | 386.7 | 16.25 | 121.6 | 6/6 |
+| Portkey † | 1.15.2 | `portkeyai/gateway:latest` | 8.86 | 27.22 | 1,030 | 131.7 | 1.84 | 57.9 | 4/6 |
+| LiteLLM | 1.111.1 | `litellm/litellm:main-stable` | 79.16 | 110.38 | 134 | 2,322 | 49.45 | 662.6 | 6/6 |
+| TensorZero † | 2026.6.0 | `tensorzero/gateway:latest` | 49.99 | 60.07 | 4,878 | 108.7 | 1.11 | 88.0 | 2/6 |
+| OmniRoute | 3.8.54 | `diegosouzapw/omniroute:latest` | 128.36 | 271.94 | 77 | 893.5 | 10.50 | 504.4 | 6/6 |
+| LLMGateway | main | `ghcr.io/theopenco/llmgateway-gateway:latest` | 15.61 | 61.23 | 1,135 | 858.0 | 19.36 | 745.8 | 6/6 |
+
+† not re-measured in this run — values carried over from an earlier run on the same hardware and load: Portkey (from `20261111-140559`), TensorZero (from `20261111-140559`).
+
+Full tables: [`20261201-104656/summary.md`](20261201-104656/summary.md)
+
 ## 2026-11-11 — 20261111-140559
 
 `20261111-140559` · 2026-11-11 · AWS **c7i.large** (2 vCPU) · N=20,000 per variant · c=10 · 3 trial(s) · LiteLLM workers=2

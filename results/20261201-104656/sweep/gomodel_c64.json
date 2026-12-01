@@ -1,0 +1,33 @@
+{
+  "capped": 64,
+  "concurrency": 64,
+  "dialect": "chat",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {},
+  "measure": "throughput",
+  "mode": "nonstream",
+  "ok": 33487,
+  "requests": 33551,
+  "rps": 4185.043714827445,
+  "total_latency": {
+    "avg_ms": 15.24,
+    "max_ms": 94.78,
+    "min_ms": 0.35,
+    "p50_ms": 13.91,
+    "p90_ms": 26.23,
+    "p95_ms": 30.6,
+    "p99_ms": 39.43
+  },
+  "ttft": {
+    "avg_ms": 15.24,
+    "max_ms": 94.78,
+    "min_ms": 0.35,
+    "p50_ms": 13.91,
+    "p90_ms": 26.23,
+    "p95_ms": 30.6,
+    "p99_ms": 39.43
+  },
+  "url": "http://gomodel:8080/v1/chat/completions",
+  "wall_ms": 8001
+}

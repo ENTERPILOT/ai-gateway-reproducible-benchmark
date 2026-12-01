@@ -1,0 +1,1 @@
+{"gateway":"bifrost","image":"maximhq/bifrost:latest","version":"2.7.0","size_bytes":365849086,"size_mb":348.9,"compressed_bytes":127507895,"compressed_mb":121.6,"gateway_compressed_mb":121.6,"sidecar_images":[],"digest":"maximhq/bifrost@sha256:5d36913face05d0c55119846fd4bba12f1f7f973b8db40a9df8ff606aad01bfc"}

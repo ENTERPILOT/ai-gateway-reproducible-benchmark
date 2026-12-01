@@ -1,0 +1,33 @@
+{
+  "capped": 0,
+  "concurrency": 10,
+  "dialect": "responses",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {},
+  "measure": "latency",
+  "mode": "nonstream",
+  "ok": 20000,
+  "requests": 20000,
+  "rps": 481.8543466032967,
+  "total_latency": {
+    "avg_ms": 20.74,
+    "max_ms": 320.68,
+    "min_ms": 13.11,
+    "p50_ms": 16.28,
+    "p90_ms": 27.19,
+    "p95_ms": 31.83,
+    "p99_ms": 55.77
+  },
+  "ttft": {
+    "avg_ms": 20.74,
+    "max_ms": 320.68,
+    "min_ms": 13.11,
+    "p50_ms": 16.28,
+    "p90_ms": 27.19,
+    "p95_ms": 31.83,
+    "p99_ms": 55.77
+  },
+  "url": "http://llmgateway:4001/v1/responses",
+  "wall_ms": 41506
+}
