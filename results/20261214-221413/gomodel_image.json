@@ -1,0 +1,1 @@
+{"gateway":"gomodel","image":"enterpilot/gomodel:latest","version":"0.2.13","size_bytes":57053093,"size_mb":54.4,"compressed_bytes":20895329,"compressed_mb":19.9,"gateway_compressed_mb":19.9,"sidecar_images":[],"digest":"enterpilot/gomodel@sha256:2177bf719b31653cf871a2d2e1d58c1daf2ec49225fc9788c0dbc4aff9071489"}

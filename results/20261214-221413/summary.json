@@ -1,0 +1,1420 @@
+{
+  "meta": {
+    "date": "2026-12-14T22:20:59Z",
+    "harness_commit": "e70e0c2",
+    "images": {
+      "bifrost": "maximhq/bifrost:latest",
+      "gomodel": "enterpilot/gomodel:latest",
+      "litellm": "litellm/litellm:main-stable",
+      "llmgateway": "ghcr.io/theopenco/llmgateway-gateway:latest",
+      "omniroute": "diegosouzapw/omniroute:latest",
+      "portkey": "portkeyai/gateway:latest",
+      "tensorzero": "tensorzero/gateway:latest"
+    },
+    "n_requests": 20000,
+    "max_variant_seconds": 60,
+    "concurrency": 10,
+    "repeats": 3,
+    "litellm_num_workers": 2,
+    "warmup": 100,
+    "resource_seconds": 15,
+    "rest_seconds": 5,
+    "sweep_concurrency": "1,2,4,8,16,32,64,128,256",
+    "sweep_duration_s": 8,
+    "gateways": "bifrost,gomodel,litellm,llmgateway,omniroute,portkey,tensorzero",
+    "instance_type": "c7i.large",
+    "cpus": 2,
+    "kernel": "6.18.65-133.195.amzn2023.x86_64",
+    "copied_gateways": {
+      "portkey": "20261111-140559",
+      "tensorzero": "20261111-140559"
+    }
+  },
+  "trials": 3,
+  "latency": {
+    "baseline": {
+      "chat/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 25876.798340284928,
+        "rps_spread": [
+          25036.87487264211,
+          29273.997956648596
+        ],
+        "p50": 0.27,
+        "p90": 0.63,
+        "p99": 2.43,
+        "p99_spread": [
+          2.42,
+          2.58
+        ],
+        "ttft_p50": 0.27,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 0.0
+      },
+      "chat/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 4392.490387330731,
+        "rps_spread": [
+          4245.94398176308,
+          4755.6754520941495
+        ],
+        "p50": 1.95,
+        "p90": 3.86,
+        "p99": 6.99,
+        "p99_spread": [
+          6.61,
+          7.35
+        ],
+        "ttft_p50": 1.76,
+        "gap_p50": 0,
+        "gap_p99": 0.09,
+        "overhead_p50": 0.0
+      },
+      "responses/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 24341.72398928662,
+        "rps_spread": [
+          23056.724207077554,
+          26923.600597463774
+        ],
+        "p50": 0.31,
+        "p90": 0.69,
+        "p99": 2.2,
+        "p99_spread": [
+          1.91,
+          2.28
+        ],
+        "ttft_p50": 0.31,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 0.0
+      },
+      "responses/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 2779.1485572923198,
+        "rps_spread": [
+          2681.2876010408627,
+          2883.146495356629
+        ],
+        "p50": 3.19,
+        "p90": 5.94,
+        "p99": 9.67,
+        "p99_spread": [
+          9.38,
+          9.97
+        ],
+        "ttft_p50": 2.82,
+        "gap_p50": 0,
+        "gap_p99": 0.16,
+        "overhead_p50": 0.0
+      },
+      "messages/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 25297.389886017765,
+        "rps_spread": [
+          25204.257984660097,
+          28783.910742612577
+        ],
+        "p50": 0.27,
+        "p90": 0.62,
+        "p99": 2.42,
+        "p99_spread": [
+          2.38,
+          2.82
+        ],
+        "ttft_p50": 0.27,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 0.0
+      },
+      "messages/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 3352.0332851072676,
+        "rps_spread": [
+          3232.3402311678583,
+          3753.885436362977
+        ],
+        "p50": 2.63,
+        "p90": 4.98,
+        "p99": 8.42,
+        "p99_spread": [
+          7.1,
+          8.51
+        ],
+        "ttft_p50": 2.32,
+        "gap_p50": 0,
+        "gap_p99": 0.14,
+        "overhead_p50": 0.0
+      }
+    },
+    "gomodel": {
+      "chat/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 3896.2271603341624,
+        "rps_spread": [
+          3763.0772317355177,
+          3908.603466335369
+        ],
+        "p50": 2.29,
+        "p90": 4.21,
+        "p99": 6.94,
+        "p99_spread": [
+          6.7,
+          7.14
+        ],
+        "ttft_p50": 2.29,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 2.02
+      },
+      "chat/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 1773.8345750522733,
+        "rps_spread": [
+          1727.4263415732207,
+          1776.3736586145642
+        ],
+        "p50": 5.18,
+        "p90": 8.86,
+        "p99": 12.92,
+        "p99_spread": [
+          12.79,
+          13.01
+        ],
+        "ttft_p50": 4.23,
+        "gap_p50": 0,
+        "gap_p99": 1.01,
+        "overhead_p50": 3.2299999999999995
+      },
+      "responses/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 2710.9107032481224,
+        "rps_spread": [
+          2673.0392456891745,
+          2830.167019122696
+        ],
+        "p50": 3.25,
+        "p90": 6.23,
+        "p99": 10.14,
+        "p99_spread": [
+          9.9,
+          10.86
+        ],
+        "ttft_p50": 3.25,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 2.94
+      },
+      "responses/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 1097.8373944776301,
+        "rps_spread": [
+          1060.7866088173973,
+          1108.681039090199
+        ],
+        "p50": 8.52,
+        "p90": 14.19,
+        "p99": 20.38,
+        "p99_spread": [
+          20.24,
+          21.3
+        ],
+        "ttft_p50": 6.66,
+        "gap_p50": 0,
+        "gap_p99": 1.95,
+        "overhead_p50": 5.33
+      },
+      "messages/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 4127.665694154026,
+        "rps_spread": [
+          3786.5431751344486,
+          4133.915571557794
+        ],
+        "p50": 2.18,
+        "p90": 3.94,
+        "p99": 6.41,
+        "p99_spread": [
+          6.28,
+          6.89
+        ],
+        "ttft_p50": 2.18,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 1.9100000000000001
+      },
+      "messages/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 1298.3110809362959,
+        "rps_spread": [
+          1159.8053516864013,
+          1303.6617552984972
+        ],
+        "p50": 7.19,
+        "p90": 12.01,
+        "p99": 17.08,
+        "p99_spread": [
+          16.99,
+          18.7
+        ],
+        "ttft_p50": 5.5,
+        "gap_p50": 0,
+        "gap_p99": 1.62,
+        "overhead_p50": 4.5600000000000005
+      }
+    },
+    "litellm": {
+      "chat/nonstream": {
+        "trials": 3,
+        "ok": 16430,
+        "failed": 0,
+        "rps": 97.86455097045398,
+        "rps_spread": [
+          75.93165981094084,
+          100.03143196921827
+        ],
+        "p50": 130.79,
+        "p90": 139.49,
+        "p99": 147.13,
+        "p99_spread": [
+          120.2,
+          205.27
+        ],
+        "ttft_p50": 130.79,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 130.51999999999998
+      },
+      "chat/stream": {
+        "trials": 3,
+        "ok": 8586,
+        "failed": 0,
+        "rps": 47.99691240022261,
+        "rps_spread": [
+          45.4161269043247,
+          49.68276251813821
+        ],
+        "p50": 206.93,
+        "p90": 224.27,
+        "p99": 244.54,
+        "p99_spread": [
+          234.86,
+          265.38
+        ],
+        "ttft_p50": 126.7,
+        "gap_p50": 0,
+        "gap_p99": 81.02,
+        "overhead_p50": 204.98000000000002
+      },
+      "responses/nonstream": {
+        "trials": 3,
+        "ok": 16320,
+        "failed": 0,
+        "rps": 90.5804111352961,
+        "rps_spread": [
+          89.01580473256382,
+          92.39855101208293
+        ],
+        "p50": 154.26,
+        "p90": 184.98,
+        "p99": 200.89,
+        "p99_spread": [
+          194.84,
+          220.14
+        ],
+        "ttft_p50": 154.26,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 153.95
+      },
+      "responses/stream": {
+        "trials": 3,
+        "ok": 8813,
+        "failed": 0,
+        "rps": 48.9827422691953,
+        "rps_spread": [
+          48.43305395614098,
+          49.466031029816804
+        ],
+        "p50": 207.85,
+        "p90": 285.83,
+        "p99": 334.7,
+        "p99_spread": [
+          330.29,
+          340.13
+        ],
+        "ttft_p50": 63.66,
+        "gap_p50": 2.21,
+        "gap_p99": 21.11,
+        "overhead_p50": 204.66
+      },
+      "messages/nonstream": {
+        "trials": 3,
+        "ok": 11976,
+        "failed": 0,
+        "rps": 61.16599236970848,
+        "rps_spread": [
+          59.665811517361824,
+          78.76519376541977
+        ],
+        "p50": 163.27,
+        "p90": 171.92,
+        "p99": 180.33,
+        "p99_spread": [
+          148.95,
+          183.51
+        ],
+        "ttft_p50": 163.27,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 163.0
+      },
+      "messages/stream": {
+        "trials": 3,
+        "ok": 8075,
+        "failed": 0,
+        "rps": 44.881984931891495,
+        "rps_spread": [
+          44.632758839802406,
+          45.06578425006939
+        ],
+        "p50": 225.38,
+        "p90": 317.79,
+        "p99": 371.86,
+        "p99_spread": [
+          360.75,
+          375.58
+        ],
+        "ttft_p50": 65.66,
+        "gap_p50": 2.11,
+        "gap_p99": 21.5,
+        "overhead_p50": 222.75
+      }
+    },
+    "portkey": {
+      "chat/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 943.515475555832,
+        "rps_spread": [
+          937.9185070196248,
+          947.2470110222424
+        ],
+        "p50": 8.86,
+        "p90": 14,
+        "p99": 27.22,
+        "p99_spread": [
+          26.63,
+          27.7
+        ],
+        "ttft_p50": 8.86,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 8.59
+      },
+      "chat/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 352.49539103239124,
+        "rps_spread": [
+          351.94821278801953,
+          353.12263882688137
+        ],
+        "p50": 27.7,
+        "p90": 30.65,
+        "p99": 40.7,
+        "p99_spread": [
+          40.35,
+          42.15
+        ],
+        "ttft_p50": 27.68,
+        "gap_p50": 0,
+        "gap_p99": 0.01,
+        "overhead_p50": 25.75
+      },
+      "responses/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 985.6605842425473,
+        "rps_spread": [
+          974.6147163093286,
+          987.89620769121
+        ],
+        "p50": 8.92,
+        "p90": 12.72,
+        "p99": 25.97,
+        "p99_spread": [
+          25.36,
+          26.15
+        ],
+        "ttft_p50": 8.92,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 8.61
+      },
+      "responses/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 347.6154453752848,
+        "rps_spread": [
+          347.2099330762621,
+          349.0049580159467
+        ],
+        "p50": 27.99,
+        "p90": 31.41,
+        "p99": 42.4,
+        "p99_spread": [
+          42.27,
+          42.5
+        ],
+        "ttft_p50": 27.95,
+        "gap_p50": 0,
+        "gap_p99": 0,
+        "overhead_p50": 24.799999999999997
+      },
+      "messages/nonstream": {
+        "trials": 3,
+        "ok": 0,
+        "failed": 60000,
+        "rps": 0,
+        "rps_spread": [
+          0,
+          0
+        ],
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_spread": [
+          null,
+          null
+        ],
+        "ttft_p50": null,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": null
+      },
+      "messages/stream": {
+        "trials": 3,
+        "ok": 0,
+        "failed": 60000,
+        "rps": 0,
+        "rps_spread": [
+          0,
+          0
+        ],
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_spread": [
+          null,
+          null
+        ],
+        "ttft_p50": null,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": null
+      }
+    },
+    "bifrost": {
+      "chat/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 1884.5865833484404,
+        "rps_spread": [
+          1796.7776719856347,
+          2027.9228304223493
+        ],
+        "p50": 4.47,
+        "p90": 10.27,
+        "p99": 20.01,
+        "p99_spread": [
+          18.17,
+          21.49
+        ],
+        "ttft_p50": 4.47,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 4.199999999999999
+      },
+      "chat/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 605.4614905953669,
+        "rps_spread": [
+          594.5050106671016,
+          648.1509819632644
+        ],
+        "p50": 15.35,
+        "p90": 25.69,
+        "p99": 37.03,
+        "p99_spread": [
+          34.59,
+          37.95
+        ],
+        "ttft_p50": 13.4,
+        "gap_p50": 0,
+        "gap_p99": 1.67,
+        "overhead_p50": 13.4
+      },
+      "responses/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 1758.2086270993764,
+        "rps_spread": [
+          1734.2741838533047,
+          1763.2379525817166
+        ],
+        "p50": 4.8,
+        "p90": 10.97,
+        "p99": 21.28,
+        "p99_spread": [
+          21.27,
+          21.8
+        ],
+        "ttft_p50": 4.8,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 4.49
+      },
+      "responses/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 441.66004943406375,
+        "rps_spread": [
+          441.2000518226522,
+          449.8726132037158
+        ],
+        "p50": 21.42,
+        "p90": 34.3,
+        "p99": 49.17,
+        "p99_spread": [
+          48.22,
+          49.67
+        ],
+        "ttft_p50": 19.99,
+        "gap_p50": 0,
+        "gap_p99": 0.6,
+        "overhead_p50": 18.23
+      },
+      "messages/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 1716.0495287783465,
+        "rps_spread": [
+          1708.1233981743485,
+          1724.9351408884172
+        ],
+        "p50": 4.83,
+        "p90": 11.41,
+        "p99": 21.77,
+        "p99_spread": [
+          21.76,
+          23.6
+        ],
+        "ttft_p50": 4.83,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 4.5600000000000005
+      },
+      "messages/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 506.59167111463796,
+        "rps_spread": [
+          505.6717037631197,
+          512.4205744352942
+        ],
+        "p50": 18.63,
+        "p90": 30.08,
+        "p99": 43.45,
+        "p99_spread": [
+          43.4,
+          44.03
+        ],
+        "ttft_p50": 16.9,
+        "gap_p50": 0,
+        "gap_p99": 1.26,
+        "overhead_p50": 16.0
+      }
+    },
+    "tensorzero": {
+      "chat/nonstream": {
+        "trials": 3,
+        "ok": 36004,
+        "failed": 0,
+        "rps": 199.98093799498818,
+        "rps_spread": [
+          199.64849528589323,
+          200.43062289999833
+        ],
+        "p50": 49.99,
+        "p90": 50.15,
+        "p99": 60.07,
+        "p99_spread": [
+          60.06,
+          60.1
+        ],
+        "ttft_p50": 49.99,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 49.72
+      },
+      "chat/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 455.87087057865045,
+        "rps_spread": [
+          449.02200022355004,
+          470.1649647709989
+        ],
+        "p50": 2.9,
+        "p90": 50.03,
+        "p99": 60,
+        "p99_spread": [
+          60,
+          60.02
+        ],
+        "ttft_p50": 1.2,
+        "gap_p50": 0,
+        "gap_p99": 44.97,
+        "overhead_p50": 0.95
+      },
+      "responses/nonstream": {
+        "trials": 3,
+        "ok": 0,
+        "failed": 60000,
+        "rps": 0,
+        "rps_spread": [
+          0,
+          0
+        ],
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_spread": [
+          null,
+          null
+        ],
+        "ttft_p50": null,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": null
+      },
+      "responses/stream": {
+        "trials": 3,
+        "ok": 0,
+        "failed": 60000,
+        "rps": 0,
+        "rps_spread": [
+          0,
+          0
+        ],
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_spread": [
+          null,
+          null
+        ],
+        "ttft_p50": null,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": null
+      },
+      "messages/nonstream": {
+        "trials": 3,
+        "ok": 0,
+        "failed": 60000,
+        "rps": 0,
+        "rps_spread": [
+          0,
+          0
+        ],
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_spread": [
+          null,
+          null
+        ],
+        "ttft_p50": null,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": null
+      },
+      "messages/stream": {
+        "trials": 3,
+        "ok": 0,
+        "failed": 60000,
+        "rps": 0,
+        "rps_spread": [
+          0,
+          0
+        ],
+        "p50": null,
+        "p90": null,
+        "p99": null,
+        "p99_spread": [
+          null,
+          null
+        ],
+        "ttft_p50": null,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": null
+      }
+    },
+    "omniroute": {
+      "chat/nonstream": {
+        "trials": 3,
+        "ok": 14637,
+        "failed": 0,
+        "rps": 86.13132510397034,
+        "rps_spread": [
+          70.54862059221682,
+          87.2654991270096
+        ],
+        "p50": 111.05,
+        "p90": 141.68,
+        "p99": 258.89,
+        "p99_spread": [
+          243.89,
+          283.12
+        ],
+        "ttft_p50": 111.05,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 110.78
+      },
+      "chat/stream": {
+        "trials": 3,
+        "ok": 11239,
+        "failed": 0,
+        "rps": 66.49903822219356,
+        "rps_spread": [
+          54.06599811446808,
+          66.74852714591208
+        ],
+        "p50": 147.43,
+        "p90": 174.47,
+        "p99": 278.64,
+        "p99_spread": [
+          261.46,
+          428.44
+        ],
+        "ttft_p50": 134.67,
+        "gap_p50": 0,
+        "gap_p99": 13.45,
+        "overhead_p50": 145.48000000000002
+      },
+      "responses/nonstream": {
+        "trials": 3,
+        "ok": 14573,
+        "failed": 0,
+        "rps": 86.48282272433417,
+        "rps_spread": [
+          68.21589392156805,
+          88.1821559002028
+        ],
+        "p50": 111.05,
+        "p90": 139.33,
+        "p99": 231.74,
+        "p99_spread": [
+          220.81,
+          255.29
+        ],
+        "ttft_p50": 111.05,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 110.74
+      },
+      "responses/stream": {
+        "trials": 3,
+        "ok": 8984,
+        "failed": 0,
+        "rps": 47.549398580941926,
+        "rps_spread": [
+          44.98280335718988,
+          57.19898172084781
+        ],
+        "p50": 204.04,
+        "p90": 238.3,
+        "p99": 386.32,
+        "p99_spread": [
+          349.98,
+          461.13
+        ],
+        "ttft_p50": 196.6,
+        "gap_p50": 0,
+        "gap_p99": 10.49,
+        "overhead_p50": 200.85
+      },
+      "messages/nonstream": {
+        "trials": 3,
+        "ok": 13493,
+        "failed": 0,
+        "rps": 72.23171731358752,
+        "rps_spread": [
+          68.59863964324344,
+          84.04930302815875
+        ],
+        "p50": 133.02,
+        "p90": 168.32,
+        "p99": 280.6,
+        "p99_spread": [
+          279.04,
+          300.02
+        ],
+        "ttft_p50": 133.02,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 132.75
+      },
+      "messages/stream": {
+        "trials": 3,
+        "ok": 9315,
+        "failed": 0,
+        "rps": 49.232743566913236,
+        "rps_spread": [
+          47.28296042365716,
+          58.73254486653827
+        ],
+        "p50": 196.34,
+        "p90": 229.2,
+        "p99": 387.42,
+        "p99_spread": [
+          263.51,
+          389.93
+        ],
+        "ttft_p50": 188.93,
+        "gap_p50": 0,
+        "gap_p99": 9.79,
+        "overhead_p50": 193.71
+      }
+    },
+    "llmgateway": {
+      "chat/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 617.0233513761482,
+        "rps_spread": [
+          590.6572868238757,
+          669.3433278637551
+        ],
+        "p50": 13.22,
+        "p90": 22.55,
+        "p99": 49.23,
+        "p99_spread": [
+          46.17,
+          50.24
+        ],
+        "ttft_p50": 13.22,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 12.950000000000001
+      },
+      "chat/stream": {
+        "trials": 3,
+        "ok": 49584,
+        "failed": 0,
+        "rps": 281.96424116796953,
+        "rps_spread": [
+          260.395992874564,
+          284.0287596371522
+        ],
+        "p50": 32.79,
+        "p90": 46.49,
+        "p99": 106.38,
+        "p99_spread": [
+          100.11,
+          120.49
+        ],
+        "ttft_p50": 29.47,
+        "gap_p50": 0,
+        "gap_p99": 3.84,
+        "overhead_p50": 30.84
+      },
+      "responses/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 552.937347068839,
+        "rps_spread": [
+          465.02009720031293,
+          555.9188048394498
+        ],
+        "p50": 13.95,
+        "p90": 24.31,
+        "p99": 71.67,
+        "p99_spread": [
+          67.86,
+          78.47
+        ],
+        "ttft_p50": 13.95,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 13.639999999999999
+      },
+      "responses/stream": {
+        "trials": 3,
+        "ok": 39321,
+        "failed": 0,
+        "rps": 226.86278869684296,
+        "rps_spread": [
+          200.76286649663376,
+          227.71318928132445
+        ],
+        "p50": 40.76,
+        "p90": 52.51,
+        "p99": 120.29,
+        "p99_spread": [
+          108.98,
+          120.68
+        ],
+        "ttft_p50": 35.58,
+        "gap_p50": 0,
+        "gap_p99": 4.97,
+        "overhead_p50": 37.57
+      },
+      "messages/nonstream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 567.8446758115682,
+        "rps_spread": [
+          548.4498786597861,
+          629.3273973135877
+        ],
+        "p50": 14.22,
+        "p90": 24.22,
+        "p99": 39.51,
+        "p99_spread": [
+          35.39,
+          42.25
+        ],
+        "ttft_p50": 14.22,
+        "gap_p50": null,
+        "gap_p99": null,
+        "overhead_p50": 13.950000000000001
+      },
+      "messages/stream": {
+        "trials": 3,
+        "ok": 60000,
+        "failed": 0,
+        "rps": 395.11776573316496,
+        "rps_spread": [
+          347.6783928305922,
+          408.0123347238734
+        ],
+        "p50": 21.87,
+        "p90": 31.72,
+        "p99": 51.3,
+        "p99_spread": [
+          44.91,
+          57.55
+        ],
+        "ttft_p50": 16.77,
+        "gap_p50": 0,
+        "gap_p99": 6.83,
+        "overhead_p50": 19.240000000000002
+      }
+    }
+  },
+  "capacity": {
+    "baseline": {
+      "peak_rps": 29766.83266970382,
+      "peak_c": 32,
+      "knee_c": 8,
+      "curve": {
+        "1": 13675.073808639665,
+        "2": 20999.767793949824,
+        "4": 27289.910226972715,
+        "8": 29062.5723969828,
+        "16": 29334.575608345833,
+        "32": 29766.83266970382,
+        "64": 28913.69535989357,
+        "128": 27911.43699155397,
+        "256": 27493.67508023522
+      }
+    },
+    "gomodel": {
+      "peak_rps": 4291.726675085141,
+      "peak_c": 32,
+      "knee_c": 32,
+      "curve": {
+        "1": 2017.8003840118245,
+        "2": 3001.3072612454403,
+        "4": 3425.2257389379743,
+        "8": 3852.237134692835,
+        "16": 4018.16776332347,
+        "32": 4291.726675085141,
+        "64": 4233.698029830858,
+        "128": 3966.8239711683927,
+        "256": 3867.650914716305
+      }
+    },
+    "litellm": {
+      "peak_rps": 123.49443251593569,
+      "peak_c": 4,
+      "knee_c": 2,
+      "curve": {
+        "1": 91.6069503962917,
+        "2": 123.11199200231404,
+        "4": 123.49443251593569,
+        "8": 121.4920318084153,
+        "16": 122.86644677517418,
+        "32": 119.98409508833123,
+        "64": 118.96799699909626,
+        "128": 111.5744228817568,
+        "256": 102.43236279689326
+      }
+    },
+    "portkey": {
+      "peak_rps": 1029.9233178318134,
+      "peak_c": 16,
+      "knee_c": 2,
+      "curve": {
+        "1": 729.2800247684544,
+        "2": 990.290671797843,
+        "4": 1007.7019880387799,
+        "8": 1018.6723309461248,
+        "16": 1029.9233178318134,
+        "32": 985.5070892506833,
+        "64": 949.0232650556524,
+        "128": 928.3556862603061,
+        "256": 900.4922262239028
+      }
+    },
+    "bifrost": {
+      "peak_rps": 1936.4191993554934,
+      "peak_c": 16,
+      "knee_c": 8,
+      "curve": {
+        "1": 1186.4773182614165,
+        "2": 1751.1051249568316,
+        "4": 1816.4558761934377,
+        "8": 1876.5767018417087,
+        "16": 1936.4191993554934,
+        "32": 1858.286750910184,
+        "64": 1851.4625111243652,
+        "128": 1807.8037157638787,
+        "256": 1780.0164874773143
+      }
+    },
+    "tensorzero": {
+      "peak_rps": 4877.977818420268,
+      "peak_c": 256,
+      "knee_c": 256,
+      "curve": {
+        "1": 19.99780619566527,
+        "2": 39.74542260910531,
+        "4": 79.7395541981396,
+        "8": 160.98023038011254,
+        "16": 320.9787938539041,
+        "32": 637.7707048783031,
+        "64": 1270.4779114331025,
+        "128": 2528.6753455766147,
+        "256": 4877.977818420268
+      }
+    },
+    "omniroute": {
+      "peak_rps": 71.98644114684897,
+      "peak_c": 32,
+      "knee_c": 16,
+      "curve": {
+        "1": 47.239535887736324,
+        "2": 59.99588239259757,
+        "4": 65.99741663012213,
+        "8": 66.74321663660616,
+        "16": 69.61131779107119,
+        "32": 71.98644114684897,
+        "64": 69.48270777771799,
+        "128": 66.08847964658531,
+        "256": 64.93359323398622
+      }
+    },
+    "llmgateway": {
+      "peak_rps": 1039.6335202172843,
+      "peak_c": 128,
+      "knee_c": 64,
+      "curve": {
+        "1": 131.35953821061534,
+        "2": 240.73773654887023,
+        "4": 388.9630216744925,
+        "8": 547.7941032047983,
+        "16": 647.1933330461452,
+        "32": 943.4867239986028,
+        "64": 1014.4117454190259,
+        "128": 1039.6335202172843,
+        "256": 834.8146966246843
+      }
+    }
+  },
+  "resources": {
+    "gomodel": {
+      "image": {
+        "gateway": "gomodel",
+        "image": "enterpilot/gomodel:latest",
+        "version": "0.2.13",
+        "size_bytes": 57053093,
+        "size_mb": 54.4,
+        "compressed_bytes": 20895329,
+        "compressed_mb": 19.9,
+        "gateway_compressed_mb": 19.9,
+        "sidecar_images": [],
+        "digest": "enterpilot/gomodel@sha256:2177bf719b31653cf871a2d2e1d58c1daf2ec49225fc9788c0dbc4aff9071489"
+      },
+      "resources": {
+        "gateway": "gomodel",
+        "idle_mem_mb": 79.83,
+        "load_rps": 3857.4592276830926,
+        "under_load": {
+          "peak_mem_mb": 79.83,
+          "avg_mem_mb": 55.0,
+          "avg_cpu_pct": 107.7,
+          "samples": 7
+        }
+      },
+      "startup": {
+        "gateway": "gomodel",
+        "startup_s": 1.085,
+        "oneshot_setup_s": 0,
+        "ready": 1
+      },
+      "rps_per_cpu_pct": 35.81670592092008
+    },
+    "litellm": {
+      "image": {
+        "gateway": "litellm",
+        "image": "litellm/litellm:main-stable",
+        "version": "1.113.4",
+        "size_bytes": 2696991819,
+        "size_mb": 2572.1,
+        "compressed_bytes": 823880783,
+        "compressed_mb": 785.7,
+        "gateway_compressed_mb": 785.7,
+        "sidecar_images": [],
+        "digest": "litellm/litellm@sha256:81d3e9bd0f7f2009b8da0fcf2c047f8b83b1dabbd040e62db613cb43ea597bed"
+      },
+      "resources": {
+        "gateway": "litellm",
+        "idle_mem_mb": 2048.0,
+        "load_rps": 118.45957183860628,
+        "under_load": {
+          "peak_mem_mb": 2048.0,
+          "avg_mem_mb": 2046.1,
+          "avg_cpu_pct": 194.0,
+          "samples": 7
+        }
+      },
+      "startup": {
+        "gateway": "litellm",
+        "startup_s": 32.688,
+        "oneshot_setup_s": 0,
+        "ready": 1
+      },
+      "rps_per_cpu_pct": 0.6106163496835375
+    },
+    "portkey": {
+      "image": {
+        "gateway": "portkey",
+        "image": "portkeyai/gateway:latest",
+        "version": "1.15.2",
+        "size_bytes": 185997410,
+        "size_mb": 177.4,
+        "compressed_bytes": 60703432,
+        "compressed_mb": 57.9,
+        "gateway_compressed_mb": 57.9,
+        "sidecar_images": [],
+        "digest": "portkeyai/gateway@sha256:97f094d9c8a764cbfaa2a7138c0017b247ca923bb06db1b4c13b7f8a33b5200d"
+      },
+      "resources": {
+        "gateway": "portkey",
+        "idle_mem_mb": 131.7,
+        "load_rps": 1012.990923511932,
+        "under_load": {
+          "peak_mem_mb": 131.7,
+          "avg_mem_mb": 113.8,
+          "avg_cpu_pct": 114.5,
+          "samples": 7
+        }
+      },
+      "startup": {
+        "gateway": "portkey",
+        "startup_s": 1.843,
+        "oneshot_setup_s": 0,
+        "ready": 1
+      },
+      "rps_per_cpu_pct": 8.847082301414254
+    },
+    "bifrost": {
+      "image": {
+        "gateway": "bifrost",
+        "image": "maximhq/bifrost:latest",
+        "version": "2.9.1",
+        "size_bytes": 370008588,
+        "size_mb": 352.9,
+        "compressed_bytes": 129166741,
+        "compressed_mb": 123.2,
+        "gateway_compressed_mb": 123.2,
+        "sidecar_images": [],
+        "digest": "maximhq/bifrost@sha256:f258ac001ad64e708be5b477f1648683cc1edc6dbe693aa48195a0526caa7fac"
+      },
+      "resources": {
+        "gateway": "bifrost",
+        "idle_mem_mb": 431.2,
+        "load_rps": 1875.1533313089008,
+        "under_load": {
+          "peak_mem_mb": 433.1,
+          "avg_mem_mb": 366.8,
+          "avg_cpu_pct": 134.6,
+          "samples": 7
+        }
+      },
+      "startup": {
+        "gateway": "bifrost",
+        "startup_s": 12.687,
+        "oneshot_setup_s": 0,
+        "ready": 1
+      },
+      "rps_per_cpu_pct": 13.931302610021552
+    },
+    "tensorzero": {
+      "image": {
+        "gateway": "tensorzero",
+        "image": "tensorzero/gateway:latest",
+        "version": "2026.6.0",
+        "size_bytes": 258843298,
+        "size_mb": 246.9,
+        "compressed_bytes": 92311144,
+        "compressed_mb": 88.0,
+        "gateway_compressed_mb": 88.0,
+        "sidecar_images": [],
+        "digest": "tensorzero/gateway@sha256:c939db4f27e41aa3a37a87909430a0c8f898f9c952f402dcbdc17e1708597bcb"
+      },
+      "resources": {
+        "gateway": "tensorzero",
+        "idle_mem_mb": 108.7,
+        "load_rps": 199.1270107852382,
+        "under_load": {
+          "peak_mem_mb": 108.7,
+          "avg_mem_mb": 92.2,
+          "avg_cpu_pct": 6.0,
+          "samples": 7
+        }
+      },
+      "startup": {
+        "gateway": "tensorzero",
+        "startup_s": 1.11,
+        "oneshot_setup_s": 0,
+        "ready": 1
+      },
+      "rps_per_cpu_pct": 33.18783513087303
+    },
+    "omniroute": {
+      "image": {
+        "gateway": "omniroute",
+        "image": "diegosouzapw/omniroute:latest",
+        "version": "3.8.55",
+        "size_bytes": 1746872045,
+        "size_mb": 1665.9,
+        "compressed_bytes": 520730633,
+        "compressed_mb": 496.6,
+        "gateway_compressed_mb": 496.6,
+        "sidecar_images": [],
+        "digest": "diegosouzapw/omniroute@sha256:92329fb56a0bc7f938e6919e53c678f925e88f6f2933de96b8a36373104d1ac1"
+      },
+      "resources": {
+        "gateway": "omniroute",
+        "idle_mem_mb": 941.9,
+        "load_rps": 64.66402568439527,
+        "under_load": {
+          "peak_mem_mb": 948.6,
+          "avg_mem_mb": 946.5,
+          "avg_cpu_pct": 106.3,
+          "samples": 7
+        }
+      },
+      "startup": {
+        "gateway": "omniroute",
+        "startup_s": 10.852,
+        "oneshot_setup_s": 0,
+        "ready": 1
+      },
+      "rps_per_cpu_pct": 0.6083163281692876
+    },
+    "llmgateway": {
+      "image": {
+        "gateway": "llmgateway",
+        "image": "ghcr.io/theopenco/llmgateway-gateway:latest",
+        "version": "main",
+        "size_bytes": 3091614692,
+        "size_mb": 2948.4,
+        "compressed_bytes": 852775720,
+        "compressed_mb": 813.3,
+        "gateway_compressed_mb": 301.1,
+        "sidecar_images": [
+          "postgres:17-alpine",
+          "redis:8-alpine",
+          "ghcr.io/theopenco/llmgateway-api:latest"
+        ],
+        "digest": "ghcr.io/theopenco/llmgateway-gateway@sha256:1f0b5844b7d905a5d2b06325a9146448ce2d60795ddc6101914a96b4fb0d9681"
+      },
+      "resources": {
+        "gateway": "llmgateway",
+        "idle_mem_mb": 825.16,
+        "load_rps": 605.0901980263505,
+        "under_load": {
+          "peak_mem_mb": 836.1,
+          "avg_mem_mb": 831.1,
+          "avg_cpu_pct": 121.5,
+          "samples": 7
+        }
+      },
+      "startup": {
+        "gateway": "llmgateway",
+        "startup_s": 18.104,
+        "oneshot_setup_s": 7.818,
+        "ready": 1
+      },
+      "rps_per_cpu_pct": 4.980166238900004
+    }
+  }
+}
