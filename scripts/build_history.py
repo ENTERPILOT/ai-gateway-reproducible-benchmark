@@ -68,6 +68,58 @@ METRICS = [
     ("image_mb", "Image size, compressed", "MB", True),
 ]
 
+# Full metric breakdown for results/charts/history-all.svg: (section title, 4 panels per row).
+ALL_METRIC_GROUPS = [
+    ("Chat Completions · non-stream (/v1/chat/completions)", [
+        ("chat_p50_ms", "Latency p50", "ms", True),
+        ("chat_p90_ms", "Latency p90", "ms", True),
+        ("chat_p99_ms", "Latency p99", "ms", True),
+        ("chat_rps", "Throughput @ c=10", "req/s", False),
+    ]),
+    ("Chat Completions · stream (/v1/chat/completions)", [
+        ("chat_stream_ttft_p50_ms", "Time to first token p50", "ms", True),
+        ("chat_stream_p50_ms", "Total latency p50", "ms", True),
+        ("chat_stream_p99_ms", "Total latency p99", "ms", True),
+        ("chat_stream_rps", "Throughput @ c=10", "req/s", False),
+    ]),
+    ("OpenAI Responses · non-stream (/v1/responses · spec-shaped mock from Nov 2026)", [
+        ("responses_p50_ms", "Latency p50", "ms", True),
+        ("responses_p90_ms", "Latency p90", "ms", True),
+        ("responses_p99_ms", "Latency p99", "ms", True),
+        ("responses_rps", "Throughput @ c=10", "req/s", False),
+    ]),
+    ("OpenAI Responses · stream (/v1/responses · spec-shaped mock from Nov 2026)", [
+        ("responses_stream_ttft_p50_ms", "Time to first token p50", "ms", True),
+        ("responses_stream_p50_ms", "Total latency p50", "ms", True),
+        ("responses_stream_p99_ms", "Total latency p99", "ms", True),
+        ("responses_stream_rps", "Throughput @ c=10", "req/s", False),
+    ]),
+    ("Anthropic Messages · non-stream (/v1/messages)", [
+        ("messages_p50_ms", "Latency p50", "ms", True),
+        ("messages_p90_ms", "Latency p90", "ms", True),
+        ("messages_p99_ms", "Latency p99", "ms", True),
+        ("messages_rps", "Throughput @ c=10", "req/s", False),
+    ]),
+    ("Anthropic Messages · stream (/v1/messages)", [
+        ("messages_stream_ttft_p50_ms", "Time to first token p50", "ms", True),
+        ("messages_stream_p50_ms", "Total latency p50", "ms", True),
+        ("messages_stream_p99_ms", "Total latency p99", "ms", True),
+        ("messages_stream_rps", "Throughput @ c=10", "req/s", False),
+    ]),
+    ("Capacity & CPU efficiency", [
+        ("peak_rps", "Peak throughput (sweep)", "req/s", False),
+        ("load_rps", "Sustained throughput @ c=10", "req/s", False),
+        ("avg_cpu_pct", "Average CPU under load", "%", True),
+        ("rps_per_cpu_pct", "CPU efficiency", "req/s per CPU%", False),
+    ]),
+    ("Memory, cold start & image footprint", [
+        ("peak_mem_mb", "Peak RAM under load", "MB", True),
+        ("startup_s", "Cold start to first 200", "s", True),
+        ("image_mb", "Image size, compressed", "MB", True),
+        ("image_disk_mb", "Image size, on disk", "MB", True),
+    ]),
+]
+
 
 def load(path):
     try:
@@ -121,6 +173,7 @@ def record(stamp, summary):
             "version": (res.get("image") or {}).get("version") or None,
             "digest": (res.get("image") or {}).get("digest"),
             "image_mb": dig(res, "image", "compressed_mb"),
+            "image_disk_mb": dig(res, "image", "size_mb"),
             "startup_s": dig(res, "startup", "startup_s"),
             "idle_mem_mb": dig(res, "resources", "idle_mem_mb"),
             # older summary.json files predate the max(idle, under-load) rule in summarize.py
@@ -128,13 +181,34 @@ def record(stamp, summary):
                                            dig(res, "resources", "under_load", "peak_mem_mb"), 0)
                                if isinstance(v, (int, float))) or None,
             "avg_cpu_pct": dig(res, "resources", "under_load", "avg_cpu_pct"),
+            "load_rps": dig(res, "resources", "load_rps"),
             "rps_per_cpu_pct": res.get("rps_per_cpu_pct"),
             "peak_rps": cap.get("peak_rps"),
-            "chat_p50_ms": dig(lat, "chat/nonstream", "p50"),
-            "chat_p99_ms": dig(lat, "chat/nonstream", "p99"),
-            "chat_overhead_p50_ms": dig(lat, "chat/nonstream", "overhead_p50"),
-            "chat_stream_ttft_p50_ms": dig(lat, "chat/stream", "ttft_p50"),
-            "chat_stream_p99_ms": dig(lat, "chat/stream", "p99"),
+            "chat_p50_ms": dig(variants, "chat/nonstream", "p50"),
+            "chat_p90_ms": dig(variants, "chat/nonstream", "p90"),
+            "chat_p99_ms": dig(variants, "chat/nonstream", "p99"),
+            "chat_rps": dig(variants, "chat/nonstream", "rps"),
+            "chat_overhead_p50_ms": dig(variants, "chat/nonstream", "overhead_p50"),
+            "chat_stream_ttft_p50_ms": dig(variants, "chat/stream", "ttft_p50"),
+            "chat_stream_p50_ms": dig(variants, "chat/stream", "p50"),
+            "chat_stream_p99_ms": dig(variants, "chat/stream", "p99"),
+            "chat_stream_rps": dig(variants, "chat/stream", "rps"),
+            "responses_p50_ms": dig(variants, "responses/nonstream", "p50"),
+            "responses_p90_ms": dig(variants, "responses/nonstream", "p90"),
+            "responses_p99_ms": dig(variants, "responses/nonstream", "p99"),
+            "responses_rps": dig(variants, "responses/nonstream", "rps"),
+            "responses_stream_ttft_p50_ms": dig(variants, "responses/stream", "ttft_p50"),
+            "responses_stream_p50_ms": dig(variants, "responses/stream", "p50"),
+            "responses_stream_p99_ms": dig(variants, "responses/stream", "p99"),
+            "responses_stream_rps": dig(variants, "responses/stream", "rps"),
+            "messages_p50_ms": dig(variants, "messages/nonstream", "p50"),
+            "messages_p90_ms": dig(variants, "messages/nonstream", "p90"),
+            "messages_p99_ms": dig(variants, "messages/nonstream", "p99"),
+            "messages_rps": dig(variants, "messages/nonstream", "rps"),
+            "messages_stream_ttft_p50_ms": dig(variants, "messages/stream", "ttft_p50"),
+            "messages_stream_p50_ms": dig(variants, "messages/stream", "p50"),
+            "messages_stream_p99_ms": dig(variants, "messages/stream", "p99"),
+            "messages_stream_rps": dig(variants, "messages/stream", "rps"),
             "variants_served": f"{len(variants)}/{len(lat)}",
             # Not re-measured in this run: values carried over from an earlier run.
             "copied_from": (meta.get("copied_gateways") or {}).get(gw),
@@ -292,6 +366,45 @@ def build_svg(runs, instance_type, path):
         f.write("\n".join(out))
 
 
+def build_all_metrics_svg(runs, instance_type, path):
+    cols = 4
+    W, PH, SEC_H = 1400, 248, 34
+    top = 92
+    H = top + len(ALL_METRIC_GROUPS) * (SEC_H + PH) + 16
+    legend = "".join(
+        f'<g transform="translate({16 + k * 110},64)"><circle cx="6" cy="-4" r="5" fill="{color(gw)}"/>'
+        f'<text x="16" y="0" class="lg">{label(gw)}</text></g>'
+        for k, gw in enumerate(ordered(g for r in runs for g in r["gateways"])))
+    first, last = short_date(runs[0]["date"]), short_date(runs[-1]["date"])
+    sub = (f"{len(runs)} run{'s' if len(runs) != 1 else ''} on AWS {instance_type} · {first} → {last} · "
+           "all measured dialects, streaming & non-streaming latency, throughput, CPU, memory and footprint")
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+           'font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">',
+           '<style>.ttl{font-size:13px;font-weight:600;fill:#0b0b0b}.sub{font-size:10.5px;fill:#52514e}'
+           '.tick{font-size:10.5px;fill:#52514e}.lbl{font-size:11px;fill:#0b0b0b}.lg{font-size:12px;fill:#0b0b0b}'
+           '.sec{font-size:14px;font-weight:700;fill:#2b2b29}.div{stroke:#e6e6e3;stroke-width:1}'
+           '.grid{stroke:#e6e6e3;stroke-width:1}.axis{stroke:#c3c2b7;stroke-width:1}'
+           '.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}'
+           '.dot{stroke:#fcfcfb;stroke-width:2}.h1{font-size:17px;font-weight:700;fill:#0b0b0b}</style>',
+           f'<rect width="{W}" height="{H}" fill="#fcfcfb"/>',
+           '<text x="16" y="26" class="h1">AI gateway benchmark over time — all metrics</text>',
+           f'<text x="16" y="42" class="sub">{esc(sub)}</text>',
+           legend]
+    pw = (W - 32) / cols
+    for g_idx, (sec_title, metrics) in enumerate(ALL_METRIC_GROUPS):
+        sy = top + g_idx * (SEC_H + PH)
+        out.append(f'<line x1="16" y1="{sy}" x2="{W - 16}" y2="{sy}" class="div"/>')
+        out.append(f'<text x="16" y="{sy + 22}" class="sec">{esc(sec_title)}</text>')
+        py = sy + SEC_H
+        for k, (key, title, unit, lower) in enumerate(metrics):
+            cx = 16 + (k % cols) * pw
+            out.append(panel(cx, py, pw, PH, title, unit, runs, key, lower))
+    out.append("</svg>")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write("\n".join(out))
+
+
 # ── Markdown ──────────────────────────────────────────────────────────────────
 def run_table(rec):
     """Markdown table for one run; rows carried over from an earlier run are footnoted."""
@@ -325,7 +438,9 @@ def write_history_md(records, path):
          "Peak req/s comes from the capacity sweep, RAM from `docker stats` under sustained load. "
          "Raw data for each run is in the directory named after it; `history.json` holds the same "
          "numbers in machine-readable form.", "",
-         "![History chart](charts/history.svg)", ""]
+         "![History chart](charts/history.svg)", "",
+         "Looking for every dialect and metric over time? See [all 32 metrics over time](ALL_METRICS.md) "
+         "([SVG](charts/history-all.svg)).", ""]
     for rec in reversed(records):
         L += [f"## {short_date(rec['date'])} — {rec['run']}", "", run_caption(rec), ""]
         if rec.get("superseded_by"):
@@ -333,6 +448,21 @@ def write_history_md(records, path):
                   f"{rec.get('superseded_note') or ''}".rstrip(), ""]
         L += [run_table(rec), "",
               f"Full tables: [`{rec['run']}/summary.md`]({rec['run']}/summary.md)", ""]
+    with open(path, "w") as f:
+        f.write("\n".join(L))
+
+
+def write_all_metrics_md(charted, inst, path):
+    n_panels = sum(len(ms) for _, ms in ALL_METRIC_GROUPS)
+    L = ["# All benchmark metrics over time", "",
+         f"All {n_panels} measured metrics across the {len(charted)} charted runs on AWS **{inst}** "
+         "(excluding superseded runs). Includes all three API dialects (`/v1/chat/completions`, "
+         "`/v1/responses`, `/v1/messages`) in both streaming and non-streaming modes, plus capacity "
+         "sweep throughput, CPU usage and efficiency, peak RAM, cold start, and compressed/on-disk image size.", "",
+         "![All metrics over time](charts/history-all.svg)", "",
+         "Raw SVG: [charts/history-all.svg](charts/history-all.svg) · "
+         "headline summary & run tables: [HISTORY.md](HISTORY.md) · "
+         "machine-readable: [history.json](history.json)", ""]
     with open(path, "w") as f:
         f.write("\n".join(L))
 
@@ -350,6 +480,8 @@ def update_readme(latest, n_runs):
                        f"Latest run — {run_caption(latest)}", "",
                        run_table(latest), "",
                        f"All {n_runs} runs: [results/HISTORY.md](results/HISTORY.md) · "
+                       "all metrics chart: [results/ALL_METRICS.md](results/ALL_METRICS.md) "
+                       "([SVG](results/charts/history-all.svg)) · "
                        "machine-readable: [results/history.json](results/history.json)",
                        MARK_END])
     head, rest = text.split(MARK_START, 1)
@@ -379,10 +511,12 @@ def main():
     inst = args.instance_type or records[-1]["instance_type"]
     charted = [r for r in records if r["instance_type"] == inst and not r.get("superseded_by")]
     build_svg(charted, inst, os.path.join(RESULTS, "charts", "history.svg"))
+    build_all_metrics_svg(charted, inst, os.path.join(RESULTS, "charts", "history-all.svg"))
     write_history_md(records, os.path.join(RESULTS, "HISTORY.md"))
+    write_all_metrics_md(charted, inst, os.path.join(RESULTS, "ALL_METRICS.md"))
     update_readme(records[-1], len(records))
     print(f"history: {len(records)} runs ({len(charted)} charted on {inst}) -> results/history.json, "
-          "results/charts/history.svg, results/HISTORY.md")
+          "results/charts/history.svg, results/charts/history-all.svg, results/HISTORY.md, results/ALL_METRICS.md")
 
 
 if __name__ == "__main__":
