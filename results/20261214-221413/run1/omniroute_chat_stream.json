@@ -1,0 +1,41 @@
+{
+  "capped": 9,
+  "concurrency": 10,
+  "dialect": "chat",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {
+    "avg_ms": 0.39,
+    "max_ms": 130.42,
+    "min_ms": 0,
+    "p50_ms": 0,
+    "p90_ms": 0,
+    "p95_ms": 0,
+    "p99_ms": 13.45
+  },
+  "measure": "latency",
+  "mode": "stream",
+  "ok": 4005,
+  "requests": 4014,
+  "rps": 66.74852714591208,
+  "total_latency": {
+    "avg_ms": 149.63,
+    "max_ms": 444.45,
+    "min_ms": 58.68,
+    "p50_ms": 146.84,
+    "p90_ms": 172.45,
+    "p95_ms": 182.98,
+    "p99_ms": 261.46
+  },
+  "ttft": {
+    "avg_ms": 136.64,
+    "max_ms": 434.76,
+    "min_ms": 40.65,
+    "p50_ms": 134.67,
+    "p90_ms": 164.9,
+    "p95_ms": 175.23,
+    "p99_ms": 256.12
+  },
+  "url": "http://omniroute:20128/v1/chat/completions",
+  "wall_ms": 60001
+}

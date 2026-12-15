@@ -1,0 +1,1 @@
+{"gateway":"omniroute","image":"diegosouzapw/omniroute:latest","version":"3.8.55","size_bytes":1746872045,"size_mb":1665.9,"compressed_bytes":520730633,"compressed_mb":496.6,"gateway_compressed_mb":496.6,"sidecar_images":[],"digest":"diegosouzapw/omniroute@sha256:92329fb56a0bc7f938e6919e53c678f925e88f6f2933de96b8a36373104d1ac1"}

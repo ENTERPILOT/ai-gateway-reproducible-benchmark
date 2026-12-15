@@ -1,0 +1,33 @@
+{
+  "capped": 8,
+  "concurrency": 8,
+  "dialect": "chat",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {},
+  "measure": "throughput",
+  "mode": "nonstream",
+  "ok": 4383,
+  "requests": 4391,
+  "rps": 547.7941032047983,
+  "total_latency": {
+    "avg_ms": 14.58,
+    "max_ms": 76.87,
+    "min_ms": 10.11,
+    "p50_ms": 11.45,
+    "p90_ms": 21.54,
+    "p95_ms": 26.2,
+    "p99_ms": 43.99
+  },
+  "ttft": {
+    "avg_ms": 14.58,
+    "max_ms": 76.87,
+    "min_ms": 10.11,
+    "p50_ms": 11.45,
+    "p90_ms": 21.54,
+    "p95_ms": 26.2,
+    "p99_ms": 43.99
+  },
+  "url": "http://llmgateway:4001/v1/chat/completions",
+  "wall_ms": 8001
+}

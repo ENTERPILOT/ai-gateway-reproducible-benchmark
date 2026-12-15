@@ -1,0 +1,33 @@
+{
+  "capped": 63,
+  "concurrency": 64,
+  "dialect": "chat",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {},
+  "measure": "throughput",
+  "mode": "nonstream",
+  "ok": 14821,
+  "requests": 14884,
+  "rps": 1851.4625111243652,
+  "total_latency": {
+    "avg_ms": 34.33,
+    "max_ms": 213.21,
+    "min_ms": 0.69,
+    "p50_ms": 32.77,
+    "p90_ms": 62.38,
+    "p95_ms": 76.05,
+    "p99_ms": 102.58
+  },
+  "ttft": {
+    "avg_ms": 34.33,
+    "max_ms": 213.21,
+    "min_ms": 0.69,
+    "p50_ms": 32.77,
+    "p90_ms": 62.38,
+    "p95_ms": 76.05,
+    "p99_ms": 102.58
+  },
+  "url": "http://bifrost:8089/v1/chat/completions",
+  "wall_ms": 8005
+}

@@ -1,0 +1,33 @@
+{
+  "capped": 10,
+  "concurrency": 10,
+  "dialect": "responses",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {},
+  "measure": "latency",
+  "mode": "nonstream",
+  "ok": 4093,
+  "requests": 4103,
+  "rps": 68.21589392156805,
+  "total_latency": {
+    "avg_ms": 146.31,
+    "max_ms": 473.46,
+    "min_ms": 73.66,
+    "p50_ms": 141.55,
+    "p90_ms": 178.67,
+    "p95_ms": 190.11,
+    "p99_ms": 255.29
+  },
+  "ttft": {
+    "avg_ms": 146.31,
+    "max_ms": 473.46,
+    "min_ms": 73.66,
+    "p50_ms": 141.55,
+    "p90_ms": 178.67,
+    "p95_ms": 190.11,
+    "p99_ms": 255.29
+  },
+  "url": "http://omniroute:20128/v1/responses",
+  "wall_ms": 60000
+}

@@ -1,0 +1,41 @@
+{
+  "capped": 0,
+  "concurrency": 10,
+  "dialect": "responses",
+  "errors": {},
+  "failed": 0,
+  "inter_chunk": {
+    "avg_ms": 0.06,
+    "max_ms": 21.77,
+    "min_ms": 0,
+    "p50_ms": 0,
+    "p90_ms": 0,
+    "p95_ms": 0,
+    "p99_ms": 2
+  },
+  "measure": "latency",
+  "mode": "stream",
+  "ok": 20000,
+  "requests": 20000,
+  "rps": 1060.7866088173973,
+  "total_latency": {
+    "avg_ms": 9.34,
+    "max_ms": 34.39,
+    "min_ms": 0.89,
+    "p50_ms": 8.8,
+    "p90_ms": 14.65,
+    "p95_ms": 16.75,
+    "p99_ms": 21.3
+  },
+  "ttft": {
+    "avg_ms": 7.39,
+    "max_ms": 28.58,
+    "min_ms": 0.47,
+    "p50_ms": 6.92,
+    "p90_ms": 11.87,
+    "p95_ms": 13.7,
+    "p99_ms": 17.83
+  },
+  "url": "http://gomodel:8080/v1/responses",
+  "wall_ms": 18853
+}

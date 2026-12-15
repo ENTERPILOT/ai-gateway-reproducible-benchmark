@@ -1,0 +1,1 @@
+{"gateway":"litellm","idle_mem_mb":2048.00,"load_rps":118.45957183860628,"under_load":{"peak_mem_mb":2047.0,"avg_mem_mb":2046.1,"avg_cpu_pct":194.0,"samples":7}}
