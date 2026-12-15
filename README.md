@@ -29,7 +29,7 @@ Latest run — `20261214-221413` · 2026-12-14 · AWS **c7i.large** (2 vCPU) · 
 
 † not re-measured in this run — values carried over from an earlier run on the same hardware and load: Portkey (from `20261111-140559`), TensorZero (from `20261111-140559`).
 
-All 12 runs: [results/HISTORY.md](results/HISTORY.md) · machine-readable: [results/history.json](results/history.json)
+All 12 runs: [results/HISTORY.md](results/HISTORY.md) · all metrics chart: [results/ALL_METRICS.md](results/ALL_METRICS.md) ([SVG](results/charts/history-all.svg)) · machine-readable: [results/history.json](results/history.json)
 <!-- history:end -->
 
 ## Run it
@@ -206,5 +206,11 @@ instance type are comparable; the chart plots only those. The mock's OpenAI Resp
 were made spec-shaped in November 2026, so `/v1/responses` numbers before and after that are not
 directly comparable; the charted chat numbers are unaffected. Older write-ups:
 [June 2026 article](https://enterpilot.io/blog/benchmarking-ai-gateways-gomodel-litellm-portkey-bifrost-june-2026/).
+
+## All metrics over time
+
+Full 32-panel breakdown across all dialects (`/v1/chat/completions`, `/v1/responses`, `/v1/messages` — streaming and non-streaming), capacity sweep, CPU efficiency, RAM, cold start, and compressed/on-disk image size ([standalone page](results/ALL_METRICS.md) · [raw SVG](results/charts/history-all.svg)):
+
+![All metrics over time](results/charts/history-all.svg)
 
 MIT licensed.

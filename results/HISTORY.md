@@ -4,6 +4,8 @@ Newest first. Latency is chat/completions non-streaming, median across trials. P
 
 ![History chart](charts/history.svg)
 
+Looking for every dialect and metric over time? See [all 32 metrics over time](ALL_METRICS.md) ([SVG](charts/history-all.svg)).
+
 ## 2026-12-14 — 20261214-221413
 
 `20261214-221413` · 2026-12-14 · AWS **c7i.large** (2 vCPU) · N=20,000 per variant · c=10 · 3 trial(s) · LiteLLM workers=2
